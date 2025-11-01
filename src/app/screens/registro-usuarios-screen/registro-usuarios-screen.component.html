@@ -1,0 +1,111 @@
+<div class="auth-container">
+
+  <!-- CARRERA | DUCATI -->
+  <header class="app-header">
+    <img src="assets/logo-marcas.png" alt="Carrera Ducati Logo" class="header-logo">
+  </header>
+  <main class="app-main">
+
+    <!-- Banner -->
+    <div class="promo-banner">
+      <img src="assets/login-img.png" alt="Compra Acelera y Gana con Carrera" class="promo-image">
+    </div>
+
+    <!-- Formulario de Registro -->
+    <div class="form-wrapper">
+      <h1 class="form-title">
+        REGÍSTRATE
+      </h1>
+
+      <form (submit)="handleRegister($event)" class="auth-form">
+
+        <div class="form-group">
+          <label for="reg-nombre" class="sr-only">Nombre</label>
+          <input type="text" id="reg-nombre" placeholder="Nombre"
+                 class="form-input"
+                 required>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-apellidos" class="sr-only">Apellidos</label>
+          <input type="text" id="reg-apellidos" placeholder="Apellidos"
+                 class="form-input"
+                 required>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email" class="sr-only">Correo electrónico</label>
+          <input type="email" id="reg-email" placeholder="Correo electrónico"
+                 class="form-input"
+                 required>
+        </div>
+
+        <div class="form-group password-group">
+          <label for="reg-pass" class="sr-only">Contraseña</label>
+          <input [type]="passwordVisible ? 'text' : 'password'"
+                 id="reg-pass"
+                 placeholder="Contraseña"
+                 class="form-input"
+                 required>
+
+          <button type="button" (click)="togglePasswordVisibility()" class="password-toggle-btn">
+            <img *ngIf="!passwordVisible" class="password-toggle-icon" src="assets/ver-icon.png" alt="Mostrar contraseña">
+            <img *ngIf="passwordVisible" class="password-toggle-icon" src="assets/ver-icon-cerrado.png" alt="Ocultar contraseña">
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-tel" class="sr-only">Teléfono</label>
+          <input type="tel" id="reg-tel" placeholder="Teléfono"
+                 class="form-input"
+                 required>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-ciudad" class="sr-only">Ciudad</label>
+          <input type="text" id="reg-ciudad" placeholder="Ciudad"
+                 class="form-input"
+                 required>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-edad" class="sr-only">Edad</label>
+          <select id="reg-edad" class="form-input" required>
+            <option value="" disabled selected>Edad</option>
+            <option value="18-25">18-25</option>
+            <option value="26-35">26-35</option>
+            <option value="36-45">36-45</option>
+            <option value="46+">46+</option>
+          </select>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="reg-terms" required>
+          <label for="reg-terms">
+          Acepto los <a href="#" target="_blank">Términos y Condiciones</a>
+          </label>
+        </div>
+
+        <button type="submit" class="form-button">
+          REGISTRARME
+        </button>
+      </form>
+
+      <p class="auth-link-wrapper">
+        ¿Ya tienes una cuenta?
+        <!-- Llama a la función goToLogin() -->
+        <a (click)="goToLogin()" class="auth-link">
+          Inicia sesión
+        </a>
+      </p>
+    </div>
+
+  </main>
+
+  <!--Footer -->
+  <footer class="app-footer">
+    <img src="assets/liston-img.png" alt="Footer Logo" class="footer-logo">
+  </footer>
+
+</div>
+

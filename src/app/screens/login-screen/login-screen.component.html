@@ -1,0 +1,75 @@
+<div class="auth-container">
+
+  <!--CARRERA | DUCATI -->
+  <header class="app-header">
+    <img src="assets/logo-marcas@2x.png" alt="Carrera Ducati Logo" class="header-logo">
+  </header>
+  <main class="app-main">
+
+    <!--Banner -->
+    <div class="promo-banner">
+      <img src="assets/login-img.png" alt="Compra Acelera y Gana con Carrera" class="promo-image">
+    </div>
+
+    <!--Formulario -->
+    <div class="form-wrapper">
+      <h1 class="form-title">
+        INICIO DE SESIÓN
+      </h1>
+
+      <form (submit)="handleLogin($event)" class="auth-form">
+        <div class="form-group">
+          <label for="login-email" class="sr-only">Correo electrónico</label>
+          <input type="email" id="login-email" placeholder="Correo electrónico"
+                 class="form-input"
+                 required>
+        </div>
+        <div class="form-group password-group">
+          <label for="login-pass" class="sr-only">Contraseña</label>
+          <input [type]="passwordVisible ? 'text' : 'password'"
+                 id="login-pass"
+                 placeholder="Contraseña"
+                 class="form-input"
+                 required>
+
+          <button type="button" (click)="togglePasswordVisibility()" class="password-toggle-btn">
+
+            <img *ngIf="passwordVisible"
+                 class="password-toggle-icon"
+                 src="assets/ver-icon.png"
+                 alt="Ocultar contraseña">
+
+            <img *ngIf="!passwordVisible"
+                 class="password-toggle-icon"
+                 src="assets/ver-icon-cerrado.png"
+                 alt="Mostrar contraseña">
+
+          </button>
+        </div>
+
+        <a href="#" class="forgot-password-link">
+          Recupera tu contraseña
+        </a>
+
+        <button type="submit" class="form-button">
+          INGRESAR
+        </button>
+      </form>
+
+      <p class="auth-link-wrapper">
+        ¿Aún no tienes una cuenta?
+        <a (click)="goToRegister()" class="auth-link">
+          Regístrate
+        </a>
+      </p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <img src="assets/liston-img.png" alt="Footer Logo" class="footer-logo">
+  </footer>
+
+</div>
+
